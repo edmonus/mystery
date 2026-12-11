@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111614" />
+  <meta name="description" content="A quiet trail of hidden flags at edmonus.tech." />
+  <title>The Mystery // edmonus.tech</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d1110;--panel:#151b19;--line:#303b35;--sage:#a7b5a5;--brass:#d4c89e;--text:#e7e9e2;--muted:#929c93}
+    *{box-sizing:border-box}body{min-height:100vh;margin:0;padding:28px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0,#26312b 0,transparent 52%),var(--bg);color:var(--text);font:15px/1.65 ui-monospace,"Cascadia Code",Consolas,monospace}
+    .archive{width:min(100%,680px);padding:clamp(22px,5vw,42px);border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:0 24px 80px #0008}
+    .top{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.state{color:var(--sage)}
+    .seal{display:block;width:72px;height:72px;margin:30px auto 24px;border-radius:18px}.eyebrow{color:var(--sage);font-size:11px;letter-spacing:.16em;text-transform:uppercase}h1{margin:7px 0;font:500 clamp(30px,7vw,44px)/1.1 Georgia,serif;letter-spacing:.01em}.intro{max-width:54ch;margin:12px 0 26px;color:#b1bab1}
+    .progress{display:flex;gap:8px;margin:24px 0 20px}.pip{height:3px;flex:1;border-radius:3px;background:#3b443e}.pip.done{background:var(--brass);box-shadow:0 0 10px #d4c89e55}
+    .trace{padding:24px;border:1px solid var(--line);border-radius:12px;background:#0c100f}.trace-title{margin:5px 0 10px;font:500 20px Georgia,serif}.trace-copy{min-height:52px;margin:0 0 18px;color:#bdc4bc}
+    form{display:flex;gap:10px}input{min-width:0;flex:1;padding:12px 13px;border:1px solid #465149;border-radius:8px;background:#090d0c;color:var(--text);font:inherit}input:focus{outline:2px solid #899b88;outline-offset:2px}button{padding:11px 16px;border:1px solid #776f52;border-radius:8px;background:#d4c89e12;color:var(--brass);font:inherit;cursor:pointer}button:hover{background:#d4c89e22}button:focus-visible,a:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+    .status{min-height:25px;margin:12px 0 0;color:var(--brass);font-size:13px}.archive-open{display:none;padding:22px;border:1px solid #776f52;border-radius:12px;background:#d4c89e0a}.archive-open.visible{display:block}.archive-open blockquote{margin:12px 0;color:var(--brass);font:500 clamp(21px,4vw,28px)/1.4 Georgia,serif}.credit,.footer{color:var(--muted);font-size:12px}.archive-open a,.footer a{color:var(--sage)}.footer{display:flex;justify-content:space-between;gap:15px;margin-top:26px;padding-top:15px;border-top:1px solid var(--line);font-size:11px}
+    @media(max-width:480px){form,.footer{flex-direction:column}button{min-height:44px}.top{font-size:10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="archive">
+    <header class="top"><span>EDMONUS // ARCHIVE</span><span class="state">Quiet signal</span></header>
+    <img class="seal" src="seal.svg" alt="A small geometric archive seal" width="72" height="72" />
+    <p class="eyebrow">Three traces. One archive.</p>
+    <h1>The Mystery</h1>
+    <p class="intro">There are no riddles here. Find the flags hidden in the public repository and the files on this page. Submit them in order to open the archive.</p>
+
+    <div class="progress" aria-label="Flag progress"><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>
+    <section class="trace" aria-labelledby="trace-title">
+      <p class="eyebrow" id="step-label">TRACE 01 / 03</p>
+      <h2 class="trace-title" id="trace-title">The first mark</h2>
+      <p class="trace-copy" id="trace-copy">Some lines in a rendered page are meant for the source view.</p>
+      <form id="flag-form">
+        <label for="flag" hidden>Flag</label>
+        <input id="flag" name="flag" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="flag{...}" aria-describedby="status" required />
+        <button type="submit">Submit flag</button>
+      </form>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="archive-open" id="archive-open" aria-live="polite">
+      <p class="eyebrow">ARCHIVE OPEN</p>
+      <blockquote id="quote"></blockquote>
+      <p class="credit" id="credit"></p>
+      <p><a id="source" target="_blank" rel="noopener noreferrer">Open the source video</a></p>
+    </section>
+    <footer class="footer"><a href="/">&larr; Return to edmonus.tech</a><span>PROGRESS SAVED ON THIS DEVICE</span></footer>
+  </main>
+  <script>
+    (() => {
+      const traces = [
+        { title: 'The first mark', copy: 'Some lines in a rendered page are meant for the source view.', hash: '01f0b822cd4f1c31eda4309b6ff57b342060195c3e64c9dfcdc77119f577c55f' },
+        { title: 'The portrait', copy: 'A picture can carry text that its pixels never show. Find the original portrait and inspect its archive metadata.', hash: '036e20f70d7a3f1d81ddf05369f65ca95c3af5ec15bc134c40661cb92015f140' },
+        { title: 'The seal', copy: 'The mark beside this page has a second layer. Read its metadata and follow the encoded trail.', hash: '60bc1f58574be739d20b8a988adfaae5affe8514dac893375df76ea24cf4cfc8' }
+      ];
+      const storageKey = 'edmonus-archive-trace';
+      let progress = Math.max(0, Math.min(traces.length, Number(localStorage.getItem(storageKey)) || 0));
+      const pips = [...document.querySelectorAll('.pip')];
+      const label = document.getElementById('step-label');
+      const title = document.getElementById('trace-title');
+      const copy = document.getElementById('trace-copy');
+      const input = document.getElementById('flag');
+      const status = document.getElementById('status');
+      const form = document.getElementById('flag-form');
+      const result = document.getElementById('archive-open');
+      const toHex = bytes => [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+
+      async function render() {
+        pips.forEach((pip, index) => pip.classList.toggle('done', index < progress));
+        if (progress === traces.length) {
+          form.hidden = true;
+          document.querySelector('.trace').hidden = true;
+          result.classList.add('visible');
+          try {
+            const response = await fetch('avatar.png');
+            const bytes = new Uint8Array(await response.arrayBuffer());
+            const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+            const decoder = new TextDecoder();
+            let offset = 8;
+            while (offset + 12 <= bytes.length) {
+              const length = view.getUint32(offset);
+              const type = decoder.decode(bytes.subarray(offset + 4, offset + 8));
+              const data = bytes.subarray(offset + 8, offset + 8 + length);
+              if (type === 'iTXt') {
+                let cursor = 0;
+                const readField = () => { const end = data.indexOf(0, cursor); const value = decoder.decode(data.subarray(cursor, end)); cursor = end + 1; return value; };
+                const keyword = readField();
+                const compressed = data[cursor++]; cursor++;
+                readField(); readField();
+                if (keyword === 'Archive' && compressed === 0) {
+                  const note = decoder.decode(data.subarray(cursor));
+                  const encoded = note.startsWith('Base64:') ? note.slice(7) : '';
+                  const binary = atob(encoded);
+                  const payload = JSON.parse(decoder.decode(Uint8Array.from(binary, char => char.charCodeAt(0))));
+                  document.getElementById('quote').textContent = 'вЂњ' + payload.quote + 'вЂќ';
+                  document.getElementById('credit').textContent = 'вЂ” ' + payload.credit;
+                  const source = document.getElementById('source');
+                  source.href = payload.source;
+                  return;
+                }
+              }
+              offset += length + 12;
+            }
+            throw new Error('Archive metadata not found');
+          } catch {
+            document.getElementById('quote').textContent = 'The archive image could not be read.';
+          }
+          return;
+        }
+        const trace = traces[progress];
+        label.textContent = `TRACE 0${progress + 1} / 0${traces.length}`;
+        title.textContent = trace.title;
+        copy.textContent = trace.copy;
+        input.value = '';
+      }
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const trace = traces[progress];
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input.value.trim()));
+        if (toHex(digest) === trace.hash) {
+          progress += 1;
+          localStorage.setItem(storageKey, String(progress));
+          status.textContent = progress === traces.length ? 'All traces recovered.' : 'Flag accepted. The next trace is open.';
+          await render();
+        } else {
+          status.textContent = 'No match. Check the original artifact and try again.';
+          input.select();
+        }
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
